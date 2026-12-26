@@ -164,7 +164,7 @@ This project provided practical experience with:
 ![My Subjects](screenshots/subjects.png)
 
 ### Subject Details
-![Subject Details](screenshots/subject-detail.png)
+![Subject Details](screenshots/subjectdetails.png)
 
 ### Analytics
 ![Analytics](screenshots/analytics.png)
