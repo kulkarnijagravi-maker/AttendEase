@@ -31,6 +31,22 @@ It combines a React frontend with a Node.js and Express backend, using MongoDB f
 | Charts | Recharts |
 | Version Control | Git, GitHub |
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A[React + Vite Frontend]
+    B[Express + Node.js Backend]
+    C[MongoDB Atlas]
+    D[Google OAuth]
+
+    A -->|API Requests| B
+    B -->|Database Operations| C
+    A -->|Google Sign-in| D
+    D -->|ID Token Verification| B
+```
+
+
 ## Project Structure
 
 ```text
