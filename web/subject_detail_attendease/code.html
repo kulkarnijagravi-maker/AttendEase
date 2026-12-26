@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Detail — AttendEase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#512B36',
+        'brand-burgundy-muted': '#914F60',
+        'brand-dusty-rose': '#C99A8E',
+        'brand-warm-beige': '#F5EDE6',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6EFEA',
+        'on-success-container': '#1F4230',
+        'warning': '#945B1A',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBF1E4',
+        'on-warning-container': '#6B400F',
+        'light-primary': '#512B36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#914F60',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#914F60',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EDE6',
+        'light-on-secondary-container': '#512B36',
+        'light-tertiary': '#7A4B42',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C99A8E',
+        'light-on-tertiary-container': '#292329',
+        'light-error': '#9B3636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#F9EAEA',
+        'light-on-error-container': '#702222',
+        'light-background': '#FFFCF9',
+        'light-on-background': '#292329',
+        'light-surface': '#FFFCF9',
+        'light-surface-dim': '#EAE0DC',
+        'light-surface-bright': '#FFFCF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5EDE6',
+        'light-surface-container': '#EFE5DC',
+        'light-surface-container-high': '#EAE0DC',
+        'light-surface-container-highest': '#E2D6D1',
+        'light-on-surface': '#292329',
+        'light-surface-variant': '#F5EDE6',
+        'light-on-surface-variant': '#6B6165',
+        'light-outline': '#81767A',
+        'light-outline-variant': '#EAE0DC',
+        'light-inverse-surface': '#292329',
+        'light-inverse-on-surface': '#FFFCF9',
+        'light-inverse-primary': '#C99A8E',
+        'light-shadow': '#292329',
+        'light-scrim': '#292329',
+        'dark-primary': '#C99A8E',
+        'dark-on-primary': '#292329',
+        'dark-primary-container': '#914F60',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C99A8E',
+        'dark-on-secondary': '#292329',
+        'dark-secondary-container': '#512B36',
+        'dark-on-secondary-container': '#F5EDE6',
+        'dark-tertiary': '#C99A8E',
+        'dark-on-tertiary': '#292329',
+        'dark-tertiary-container': '#7A4B42',
+        'dark-on-tertiary-container': '#F5EDE6',
+        'dark-error': '#E5A1A1',
+        'dark-on-error': '#4A1818',
+        'dark-error-container': '#702222',
+        'dark-on-error-container': '#F9EAEA',
+        'dark-background': '#1A1618',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#1A1618',
+        'dark-surface-dim': '#1A1618',
+        'dark-surface-bright': '#322A2E',
+        'dark-surface-container-lowest': '#141012',
+        'dark-surface-container-low': '#211C1E',
+        'dark-surface-container': '#292329',
+        'dark-surface-container-high': '#342C32',
+        'dark-surface-container-highest': '#3E353C',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#342C32',
+        'dark-on-surface-variant': '#C9BFC2',
+        'dark-outline': '#81767A',
+        'dark-outline-variant': '#3E353C',
+        'dark-inverse-surface': '#F5EDE6',
+        'dark-inverse-on-surface': '#292329',
+        'dark-inverse-primary': '#512B36',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-xs">
+          <div class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary">AttendEase</span>
+        </div>
+      </div>
+      <div class="w-8 h-8 rounded-full bg-brand-warm-beige text-light-primary flex items-center justify-center font-label text-label-sm">AM</div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">AttendEase</span>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">My subjects</span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg">Analytics</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Profile &amp; settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-9 h-9 rounded-full bg-brand-warm-beige text-light-primary flex items-center justify-center font-label text-label-md shrink-0">AM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface truncate">Aarav Mehta</p>
+            <p class="text-label-sm text-light-on-surface-variant truncate">aarav.mehta@university.edu</p>
+          </div>
+        </div>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+        <!-- Contextual Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary self-start">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to My subjects</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Data Science</h1>
+              <span class="font-mono text-mono-md text-light-on-surface-variant px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">DS-405</span>
+              <span id="detail-status-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">error</span>
+                <span id="detail-badge-text" data-design-text-token="label-sm">68% Low</span>
+              </span>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;delete-detail-modal&#39;).showModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-lg hover:bg-light-error-container self-start sm:self-auto">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg">Delete subject</span>
+          </button>
+        </header>
+
+        <!-- Percentage, Counters & Four Controls -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+              <div>
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Current attendance</span>
+                <p id="detail-pct" class="font-display text-display-lg text-light-primary tabular-nums mt-gutter-xs" data-design-text-token="display-lg">68%</p>
+              </div>
+              <div class="flex items-center gap-gutter-lg">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Attended</span>
+                  <p id="detail-attended" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">17</p>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total classes</span>
+                  <p id="detail-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">25</p>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Missed</span>
+                  <p id="detail-missed" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">8</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-brand-warm-beige overflow-hidden">
+              <div id="detail-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-surface-enter" style="width: 68%"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <button type="button" onclick="adjustDetail(&#39;att+&#39;)" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">+Attended</button>
+              <button type="button" onclick="adjustDetail(&#39;att-&#39;)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">-Attended</button>
+              <button type="button" onclick="adjustDetail(&#39;tot+&#39;)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">+Total</button>
+              <button type="button" onclick="adjustDetail(&#39;tot-&#39;)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">-Total</button>
+            </div>
+          </article>
+
+          <!-- Target Calculator -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Target calculator</h2>
+                <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">calculate</span>
+              </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Target percentage (%)</span>
+                <input id="target-input" type="number" min="50" max="100" value="75" oninput="renderDetail()" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">
+              </label>
+            </div>
+            <div id="calculator-output" class="p-gutter-md rounded bg-light-error-container text-light-on-error-container flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Recovery plan</span>
+              <p id="calculator-message" class="text-body-sm" data-design-text-token="body-sm">Attend 7 consecutive classes to reach 75% (24/32).</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Attendance Trend Graph -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Weekly attendance trend</h2>
+              <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cumulative percentage across the past 6 weeks</p>
+            </div>
+            <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Target: 75%</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 680 200" class="w-full min-w-[520px] h-48" role="img" aria-label="Weekly attendance trend line chart for Data Science">
+              <line x1="44" y1="20" x2="660" y2="20" stroke="#EAE0DC" stroke-dasharray="3 3"></line>
+              <line x1="44" y1="90" x2="660" y2="90" stroke="#EAE0DC" stroke-dasharray="3 3"></line>
+              <line x1="44" y1="160" x2="660" y2="160" stroke="#EAE0DC"></line>
+              <line x1="44" y1="55" x2="660" y2="55" stroke="#914F60" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <text x="6" y="24" fill="#6B6165" font-size="11" font-family="Source Code Pro, monospace">100%</text>
+              <text x="12" y="59" fill="#512B36" font-size="11" font-weight="600" font-family="Source Code Pro, monospace">75%</text>
+              <text x="12" y="94" fill="#6B6165" font-size="11" font-family="Source Code Pro, monospace">50%</text>
+              <text x="20" y="164" fill="#6B6165" font-size="11" font-family="Source Code Pro, monospace">0%</text>
+
+              <polyline fill="none" stroke="#512B36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="70,48 180,55 290,62 400,72 510,70 620,65"></polyline>
+              <circle cx="70" cy="48" r="5" fill="#512B36"></circle>
+              <circle cx="180" cy="55" r="5" fill="#512B36"></circle>
+              <circle cx="290" cy="62" r="5" fill="#914F60"></circle>
+              <circle cx="400" cy="72" r="5" fill="#C99A8E"></circle>
+              <circle cx="510" cy="70" r="5" fill="#C99A8E"></circle>
+              <circle cx="620" cy="65" r="5" fill="#9B3636"></circle>
+
+              <text x="70" y="182" text-anchor="middle" fill="#6B6165" font-size="12" font-family="Inter, sans-serif">Wk 1 (80%)</text>
+              <text x="180" y="182" text-anchor="middle" fill="#6B6165" font-size="12" font-family="Inter, sans-serif">Wk 2 (75%)</text>
+              <text x="290" y="182" text-anchor="middle" fill="#6B6165" font-size="12" font-family="Inter, sans-serif">Wk 3 (70%)</text>
+              <text x="400" y="182" text-anchor="middle" fill="#6B6165" font-size="12" font-family="Inter, sans-serif">Wk 4 (63%)</text>
+              <text x="510" y="182" text-anchor="middle" fill="#6B6165" font-size="12" font-family="Inter, sans-serif">Wk 5 (65%)</text>
+              <text x="620" y="182" text-anchor="middle" fill="#9B3636" font-size="12" font-weight="600" font-family="Inter, sans-serif">Wk 6 (68%)</text>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-detail-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-detail-title" aria-describedby="delete-detail-body" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-xl text-light-on-surface">
+    <header class="mb-gutter-sm">
+      <h2 id="delete-detail-title" class="font-headline text-title-lg text-light-on-surface">Delete Data Science?</h2>
+    </header>
+    <div id="delete-detail-body" class="mb-gutter-lg">
+      <p class="text-body-md text-light-on-surface-variant">All 25 logged classes and attendance history for DS-405 will be permanently removed.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;delete-detail-modal&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;delete-detail-modal&#39;).close()" class="px-gutter-md py-gutter-sm rounded bg-light-error text-light-on-error font-label text-label-lg">Delete subject</button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="w-72 max-w-full min-h-[1024px] m-0 p-gutter-md bg-light-surface-container-lowest border-r border-light-outline-variant text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <span id="mobile-drawer-title" class="font-headline text-title-lg text-light-on-surface">AttendEase</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="#" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Dashboard</a>
+      <a href="#" class="px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">My subjects</a>
+      <a href="#" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Analytics</a>
+      <a href="#" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">Profile &amp; settings</a>
+    </nav>
+  </dialog>
+
+  <script>
+    let attended = 17;
+    let total = 25;
+
+    function adjustDetail(action) {
+      if (action === 'att+') { attended += 1; total += 1; }
+      if (action === 'att-' && attended > 0) { attended -= 1; }
+      if (action === 'tot+') { total += 1; }
+      if (action === 'tot-' && total > attended && total > 0) { total -= 1; }
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const pct = total > 0 ? Math.round((attended / total) * 100) : 0;
+      const target = Math.min(100, Math.max(50, parseInt(document.getElementById('target-input').value, 10) || 75));
+      document.getElementById('detail-pct').textContent = pct + '%';
+      document.getElementById('detail-attended').textContent = attended;
+      document.getElementById('detail-total').textContent = total;
+      document.getElementById('detail-missed').textContent = total - attended;
+
+      const bar = document.getElementById('detail-progress-bar');
+      bar.style.width = pct + '%';
+
+      const badge = document.getElementById('detail-status-badge');
+      const badgeText = document.getElementById('detail-badge-text');
+      const calcBox = document.getElementById('calculator-output');
+      const calcMsg = document.getElementById('calculator-message');
+
+      if (pct >= 80) {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums';
+        bar.className = 'h-full bg-success rounded-full transition-all duration-surface-enter';
+        badgeText.textContent = pct + '% Safe';
+      } else if (pct >= 75) {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums';
+        bar.className = 'h-full bg-warning rounded-full transition-all duration-surface-enter';
+        badgeText.textContent = pct + '% Caution';
+      } else {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums';
+        bar.className = 'h-full bg-light-error rounded-full transition-all duration-surface-enter';
+        badgeText.textContent = pct + '% Low';
+      }
+
+      const tRatio = target / 100;
+      if (total > 0 && (attended / total) >= tRatio) {
+        const canSkip = Math.floor((attended - tRatio * total) / tRatio);
+        calcBox.className = 'p-gutter-md rounded bg-success-container text-on-success-container flex flex-col gap-gutter-xs';
+        calcMsg.textContent = canSkip > 0
+          ? `On track. You can miss up to ${canSkip} upcoming ${canSkip === 1 ? 'class' : 'classes'} and stay at or above ${target}%.`
+          : `Right on target. Attend your next class to build a buffer above ${target}%.`;
+      } else {
+        const needed = tRatio >= 1 ? 0 : Math.ceil((tRatio * total - attended) / (1 - tRatio));
+        calcBox.className = 'p-gutter-md rounded bg-light-error-container text-light-on-error-container flex flex-col gap-gutter-xs';
+        calcMsg.textContent = `Attend ${needed} consecutive ${needed === 1 ? 'class' : 'classes'} to reach ${target}% (${attended + needed}/${total + needed}).`;
+      }
+    }
+
+    renderDetail();
+  </script>
+
+
+</body></html>
