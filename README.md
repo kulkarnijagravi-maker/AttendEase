@@ -8,6 +8,12 @@ AttendEase is a personal attendance management application built to simplify att
 
 It combines a React frontend with a Node.js and Express backend, using MongoDB for persistent data storage and Google OAuth for authentication.
 
+## 🔗 Live Demo
+
+- **Live Website:** https://attend-ease-neon.vercel.app/
+- **Backend API Health:** https://attendease-myw6.onrender.com/api/health
+- **GitHub Repository:** https://github.com/kulkarnijagravi-maker/AttendEase
+
 ## Features
 
 - **Google Authentication:** Secure sign-in using Google.
